@@ -1,0 +1,13 @@
+ venv/
+.env
+__pycache__/
+*.pyc
+*.log
+database/backup.sql
+
+.env
+venv/
+__pycache__/
+*.pyc
+*.log
+database/backup.sql

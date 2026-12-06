@@ -1,0 +1,58 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="registration-container">
+
+    <h1>MEDICARE +</h1>
+    <h2>Register New Patient</h2>
+    <p>Enter patient information below.</p>
+
+    <form method="POST" action="/register">
+
+        <label>Patient Name</label>
+        <input type="text" name="name" maxlength="100" required>
+
+        <label>Age</label>
+        <input type="number" name="age" min="0" max="120" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Department</label>
+        <select name="department" required>
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Emergency</option>
+            <option>Orthopedics</option>
+        </select>
+
+        <label>Hospital Branch</label>
+        <select name="branch" required>
+            <option>Lahore</option>
+            <option>Karachi</option>
+            <option>Islamabad</option>
+        </select>
+
+        <button type="submit">Register Patient</button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

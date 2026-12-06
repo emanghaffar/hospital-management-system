@@ -1,0 +1,24 @@
+---
+- name: Automated Hospital Platform Deployment
+  hosts: management
+  become: true
+
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Ensure Docker service is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Deploy hospital platform from code
+      ansible.builtin.command:
+        cmd: bash scripts/deploy.sh
+        chdir: "{{ project_dir }}"
+      register: deployment_result
+
+    - name: Display deployment result
+      ansible.builtin.debug:
+        var: deployment_result.stdout_lines

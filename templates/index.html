@@ -1,0 +1,142 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Hospital Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>MEDICARE +</h2>
+        <p>Hospital Management</p>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="/register">Register Patient</a>
+            <a href="#patients">Patient Records</a>
+            <a href="#branches">Hospital Branches</a>
+            <a href="#server">Server Status</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <h1>Hospital Management Dashboard</h1>
+            <p>Multi-Site Automated Healthcare Platform</p>
+        </header>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Patients</h3>
+                <h2>{{ total_patients }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Hospital Branches</h3>
+                <h2>03</h2>
+            </div>
+
+            <div class="card">
+                <h3>Database</h3>
+                <h2 style="font-size:20px;">Connected</h2>
+            </div>
+
+            <div class="card">
+                <h3>Application</h3>
+                <h2 style="font-size:20px;">Running</h2>
+            </div>
+        </div>
+
+        <section class="panel" id="patients">
+            <h2>Patient Records</h2>
+
+            <a href="/register" class="register-btn">
+                + Register New Patient
+            </a>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Department</th>
+                        <th>Branch</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient[0] }}</td>
+                        <td>{{ patient[1] }}</td>
+                        <td>{{ patient[2] }}</td>
+                        <td>{{ patient[3] }}</td>
+                        <td>{{ patient[4] }}</td>
+                        <td>{{ patient[5] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">
+                            No patients registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="panel" id="branches">
+            <h2>Hospital Branches</h2>
+
+            <table>
+                <tr>
+                    <th>Branch</th>
+                    <th>Location</th>
+                    <th>Network Status</th>
+                </tr>
+                <tr>
+                    <td>Medicare Hospital A</td>
+                    <td>Lahore</td>
+                    <td>Pending Setup</td>
+                </tr>
+                <tr>
+                    <td>Medicare Hospital B</td>
+                    <td>Karachi</td>
+                    <td>Pending Setup</td>
+                </tr>
+                <tr>
+                    <td>Medicare Hospital C</td>
+                    <td>Islamabad</td>
+                    <td>Pending Setup</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="panel" id="server">
+            <h2>System and Server Status</h2>
+
+            <p>Application Status:
+                <span class="online">Running</span>
+            </p>
+
+            <p>Current Server: {{ server }}</p>
+            <p>Database: PostgreSQL</p>
+            <p>Kubernetes: Pending Configuration</p>
+            <p>High Availability: Pending Configuration</p>
+            <p>Automation: Pending Configuration</p>
+        </section>
+
+        <footer>
+            System Network Administration | University Project
+        </footer>
+
+    </main>
+
+</body>
+</html>
